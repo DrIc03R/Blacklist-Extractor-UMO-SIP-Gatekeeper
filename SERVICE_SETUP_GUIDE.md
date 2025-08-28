@@ -2,7 +2,7 @@
 
 ## Overview
 
-Instead of using Windows Task Scheduler, UMO Logwatcher can now run as a proper Windows Service. This provides better reliability, automatic startup, and easier management.
+Instead of using Windows Task Scheduler, Blacklist-Extractor-UMO-SIP-Gatekeeper can now run as a proper Windows Service. This provides better reliability, automatic startup, and easier management.
 
 ## Quick Installation
 
@@ -28,7 +28,7 @@ pip install pywin32
 python windows_service.py install
 
 # Start the service
-net start UMOLogwatcher
+net start BlacklistExtractorUMO
 ```
 
 ## Service Management
@@ -36,13 +36,13 @@ net start UMOLogwatcher
 ### Using Windows Commands:
 ```cmd
 # Start service
-net start UMOLogwatcher
+net start BlacklistExtractorUMO
 
-# Stop service  
-net stop UMOLogwatcher
+# Stop service
+net stop BlacklistExtractorUMO
 
 # Check service status
-sc query UMOLogwatcher
+sc query BlacklistExtractorUMO
 ```
 
 ### Using Python Script:
@@ -62,7 +62,7 @@ python windows_service.py remove
 
 ### Using Windows Services Manager:
 1. Press `Win + R`, type `services.msc`
-2. Find "UMO SIP Gatekeeper Blacklist Monitor"
+2. Find "Blacklist Extractor UMO SIP Gatekeeper"
 3. Right-click for options (Start, Stop, Properties, etc.)
 
 ## Service Features
@@ -133,7 +133,7 @@ pip install pywin32
 
 ### Permission Issues
 - Ensure Command Prompt is run as Administrator
-- Check file permissions in the UMOLogwatcher directory
+- Check file permissions in the Blacklist-Extractor-UMO-SIP-Gatekeeper directory
 
 ### Port Conflicts
 - Check if port 8443 is already in use
@@ -157,7 +157,7 @@ To remove the service:
 
 ```cmd
 # Stop the service first
-net stop UMOLogwatcher
+net stop BlacklistExtractorUMO
 
 # Remove the service
 python windows_service.py remove
@@ -168,7 +168,7 @@ Or use the Services Manager to stop and delete the service.
 ## Support
 
 - **Service Logs**: Check `service.log` in the application directory
-- **Windows Event Log**: Look for "UMOLogwatcher" entries
+- **Windows Event Log**: Look for "BlacklistExtractorUMO" entries
 - **Test Manually**: Run `python main.py --no-monitoring` to test outside service
 
 The Windows Service provides a much more reliable and professional solution compared to Task Scheduler, especially for production environments and German Windows systems.

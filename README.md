@@ -1,6 +1,6 @@
-# UMO Logwatcher
+# Blacklist-Extractor-UMO-SIP-Gatekeeper
 
-A Windows service that monitors UMO SIP Gatekeeper log files for AutoBlackList entries and serves blacklisted IP addresses via HTTPS for Sophos firewall integration.
+This tool extracts "AutoBlackList" Events from the Enovation "UMO SIP Gatekeeper". The Tool Provides the Blacklist via HTTPS as CSV Blacklist. This Blacklist can be used as dynamic Blacklist in modern Firewalls.
 
 ## Features
 
@@ -15,11 +15,15 @@ A Windows service that monitors UMO SIP Gatekeeper log files for AutoBlackList e
 
 ### Installation
 
-1. **Download and Extract** the project files to a directory (e.g., `C:\UMOLogwatcher`)
+1. **Clone the repository:**
+   ```cmd
+   git clone https://github.com/DrIc03R/Blacklist-Extractor-UMO-SIP-Gatekeeper.git
+   cd Blacklist-Extractor-UMO-SIP-Gatekeeper
+   ```
 
 2. **Install Dependencies**
    ```cmd
-   pip install pywin32
+   pip install -r requirements.txt
    ```
 
 3. **Configure** - Edit `config.json` to set your UMO log directory:
@@ -69,13 +73,13 @@ A Windows service that monitors UMO SIP Gatekeeper log files for AutoBlackList e
 ### Windows Commands
 ```cmd
 # Start service
-net start UMOLogwatcher
+net start BlacklistExtractorUMO
 
 # Stop service
-net stop UMOLogwatcher
+net stop BlacklistExtractorUMO
 
 # Check status
-sc query UMOLogwatcher
+sc query BlacklistExtractorUMO
 ```
 
 ### Python Commands
