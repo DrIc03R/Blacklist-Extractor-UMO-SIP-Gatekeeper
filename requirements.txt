@@ -1,0 +1,12 @@
+# UMO SIP Gatekeeper Blacklist Monitor - Python Dependencies
+
+# Core dependencies (all built-in to Python 3.7+)
+# No external dependencies required for core functionality
+
+# Optional dependencies for testing
+requests>=2.25.0  # For HTTP endpoint testing in test_solution.py
+
+# Development dependencies (optional)
+# pytest>=6.0.0  # For advanced testing framework
+# black>=21.0.0   # For code formatting
+# flake8>=3.8.0   # For code linting

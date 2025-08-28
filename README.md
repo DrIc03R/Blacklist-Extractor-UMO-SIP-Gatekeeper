@@ -1,0 +1,146 @@
+# UMO Logwatcher
+
+A Windows service that monitors UMO SIP Gatekeeper log files for AutoBlackList entries and serves blacklisted IP addresses via HTTPS for Sophos firewall integration.
+
+## Features
+
+- 🔍 **Real-time Log Monitoring** - Continuously monitors UMO SIP Gatekeeper logs
+- 🚫 **IP Blacklist Management** - Extracts and manages blacklisted IP addresses
+- 🔐 **HTTPS Server** - Serves blacklist via HTTPS for Sophos firewall
+- 🖥️ **Windows Service** - Runs as a proper Windows service with automatic startup
+- 📊 **Web Interface** - Status and statistics endpoints
+- 🛡️ **Private IP Filtering** - Excludes internal network IPs from blacklist
+
+## Quick Start
+
+### Installation
+
+1. **Download and Extract** the project files to a directory (e.g., `C:\UMOLogwatcher`)
+
+2. **Install Dependencies**
+   ```cmd
+   pip install pywin32
+   ```
+
+3. **Configure** - Edit `config.json` to set your UMO log directory:
+   ```json
+   {
+     "log_directory": "C:/path/to/your/UMO/logs",
+     ...
+   }
+   ```
+
+4. **Install Windows Service** (Run as Administrator):
+   ```cmd
+   install_windows_service.bat
+   ```
+
+5. **Configure Sophos Firewall** to use:
+   ```
+   https://your-server-ip:8443/blacklist.csv
+   ```
+
+## Configuration
+
+### config.json
+```json
+{
+  "log_directory": "./temp_logs",
+  "blacklist_file": "./blacklist.csv",
+  "http_server": {
+    "port": 8080,
+    "host": "0.0.0.0",
+    "ssl": {
+      "enabled": true,
+      "port": 8443,
+      "cert_file": "./ssl/cert.pem",
+      "key_file": "./ssl/key.pem"
+    }
+  },
+  "monitoring": {
+    "check_interval_minutes": 5,
+    "max_log_age_hours": 24
+  }
+}
+```
+
+## Service Management
+
+### Windows Commands
+```cmd
+# Start service
+net start UMOLogwatcher
+
+# Stop service
+net stop UMOLogwatcher
+
+# Check status
+sc query UMOLogwatcher
+```
+
+### Python Commands
+```cmd
+# Install service
+python windows_service.py install
+
+# Remove service
+python windows_service.py remove
+```
+
+## API Endpoints
+
+- `GET /blacklist.csv` - Download blacklist in CSV format
+- `GET /status` - Service status information
+- `GET /stats` - Statistics and metrics
+
+## Architecture
+
+```
+UMO SIP Gatekeeper Logs → Log Parser → Blacklist Manager → HTTPS Server → Sophos Firewall
+```
+
+### Core Components
+
+- **log_parser.py** - Parses UMO SIP Gatekeeper log files for AutoBlackList entries
+- **blacklist_manager.py** - Manages IP blacklist with private IP filtering
+- **http_server.py** - HTTPS server for serving blacklist data
+- **windows_service.py** - Windows service wrapper
+- **main.py** - Main application coordinator
+
+## Requirements
+
+- Windows 10/Server 2016 or later
+- Python 3.7+
+- pywin32 package
+- UMO SIP Gatekeeper log files
+
+## Sophos Firewall Integration
+
+1. Navigate to **Network Protection > Intrusion Prevention**
+2. Add **External Blacklist** with URL: `https://your-server:8443/blacklist.csv`
+3. Set update interval to 5-15 minutes
+4. Disable SSL verification (for self-signed certificates)
+
+## Troubleshooting
+
+### Service won't start
+- Check `service.log` for error details
+- Verify `config.json` is valid
+- Ensure log directory exists and is accessible
+
+### No IPs detected
+- Check log directory path in `config.json`
+- Verify UMO log files exist and contain AutoBlackList entries
+- Check service.log for parsing errors
+
+### HTTPS certificate issues
+- Certificates are auto-generated in `./ssl/` directory
+- For production, replace with CA-signed certificates
+
+## License
+
+MIT License - see LICENSE file for details
+
+## Support
+
+For issues and questions, please check the service logs (`service.log`) and Windows Event Viewer for detailed error information.
