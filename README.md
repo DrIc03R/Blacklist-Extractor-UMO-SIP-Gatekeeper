@@ -34,7 +34,7 @@ This tool extracts "AutoBlackList" Events from the Enovation "UMO SIP Gatekeeper
    }
    ```
 
-4. **Install Windows Service** (Run as Administrator):
+4. **Install Windows Service** (Recommended - Run as Administrator):
    ```cmd
    install_windows_service.bat
    ```
@@ -43,6 +43,12 @@ This tool extracts "AutoBlackList" Events from the Enovation "UMO SIP Gatekeeper
    ```
    https://your-server-ip:8443/blacklist.csv
    ```
+
+### Why Use Windows Service?
+✅ **Includes BOTH HTTP server AND log monitoring**
+✅ **Automatic startup with Windows**
+✅ **Better reliability than Task Scheduler**
+✅ **Single service handles everything**
 
 ## Configuration
 

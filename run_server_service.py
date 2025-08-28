@@ -82,9 +82,10 @@ def main():
         logging.info(f"PYTHONPATH: {os.environ.get('PYTHONPATH', 'Not set')}")
         logging.info(f"Current user: {os.environ.get('USERNAME', 'Unknown')}")
         
-        # Prepare command
-        cmd = [sys.executable, 'main.py', '--no-monitoring']
+        # Prepare command - include monitoring for complete functionality
+        cmd = [sys.executable, 'main.py']
         logging.info(f"Executing command: {' '.join(cmd)}")
+        logging.info("Starting HTTP server WITH log monitoring (full functionality)")
         
         # Test command first
         try:
