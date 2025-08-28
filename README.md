@@ -34,21 +34,40 @@ This tool extracts "AutoBlackList" Events from the Enovation "UMO SIP Gatekeeper
    }
    ```
 
-4. **Install Windows Service** (Recommended - Run as Administrator):
-   ```cmd
-   install_windows_service.bat
-   ```
+## Deployment Options
 
-5. **Configure Sophos Firewall** to use:
-   ```
-   https://your-server-ip:8443/blacklist.csv
-   ```
+### 🏆 **Recommended: Hybrid Approach**
 
-### Why Use Windows Service?
-✅ **Includes BOTH HTTP server AND log monitoring**
-✅ **Automatic startup with Windows**
-✅ **Better reliability than Task Scheduler**
-✅ **Single service handles everything**
+**Best reliability and performance - separates HTTP server from monitoring**
+
+#### Step 1: Install Windows Service for HTTP Server
+```cmd
+# Run as Administrator
+install_windows_service.bat
+```
+
+#### Step 2: Create Task Scheduler for Log Monitoring
+```cmd
+# Run as Administrator
+python setup_task_scheduler.py --create-hybrid --interval 5
+```
+
+This creates:
+- **Windows Service**: Reliable 24/7 HTTPS server
+- **Task Scheduler**: Efficient 5-minute log monitoring
+
+### ⚡ **Alternative: All-in-One Service**
+```cmd
+# Single service handles everything (less reliable)
+install_windows_service.bat --monitoring
+```
+
+### Why Hybrid Approach is Superior:
+✅ **Better Reliability**: If monitoring fails, HTTP server continues
+✅ **Resource Efficiency**: Monitoring runs periodically, not continuously
+✅ **Easier Troubleshooting**: Separate logs for each component
+✅ **Flexible Scheduling**: Easy to adjust monitoring interval
+✅ **German Windows Compatible**: XML task avoids localization issues
 
 ## Configuration
 

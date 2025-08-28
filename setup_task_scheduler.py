@@ -239,7 +239,8 @@ def main():
     import argparse
     
     parser = argparse.ArgumentParser(description='Setup Windows Task Scheduler for SIP Blacklist Monitor')
-    parser.add_argument('--create', action='store_true', help='Create scheduled tasks')
+    parser.add_argument('--create', action='store_true', help='Create scheduled tasks (monitoring + HTTP server)')
+    parser.add_argument('--create-hybrid', action='store_true', help='Create monitoring task only (for use with Windows Service)')
     parser.add_argument('--delete', action='store_true', help='Delete scheduled tasks')
     parser.add_argument('--start', action='store_true', help='Start scheduled tasks')
     parser.add_argument('--query', action='store_true', help='Query task status')
@@ -272,7 +273,7 @@ def main():
     
     try:
         if args.create:
-            print("Creating scheduled tasks...")
+            print("Creating scheduled tasks (monitoring + HTTP server)...")
             
             # Create monitoring task
             monitoring_success = scheduler.create_monitoring_task(monitoring_task, args.interval)
@@ -305,6 +306,34 @@ def main():
                 print(f"  3. Task name conflicts (try deleting existing tasks first)")
                 print(f"\nTry running: python setup_task_scheduler.py --delete")
                 print(f"Then retry with: python setup_task_scheduler.py --create --interval {args.interval}")
+                return 1
+                
+        elif args.create_hybrid:
+            print("🏆 Creating HYBRID setup - monitoring task only (use with Windows Service)...")
+            
+            # Create only monitoring task for hybrid setup
+            monitoring_success = scheduler.create_monitoring_task(monitoring_task, args.interval)
+            if monitoring_success:
+                print(f"✓ Created monitoring task: {monitoring_task}")
+                print(f"\n✅ HYBRID setup complete!")
+                print(f"📋 Configuration:")
+                print(f"   • Windows Service: Handles HTTP/HTTPS server")
+                print(f"   • Task Scheduler: Handles log monitoring every {args.interval} minutes")
+                print(f"\n🚀 Next steps:")
+                print(f"   1. Ensure Windows Service is installed and running:")
+                print(f"      install_windows_service.bat")
+                print(f"      net start BlacklistExtractorUMO")
+                print(f"   2. Monitoring task will run: python main.py --once --no-server")
+                print(f"   3. Check logs: service.log (service) and Windows Event Viewer (task)")
+                print(f"\n🎯 This hybrid approach provides:")
+                print(f"   ✅ Better reliability (components separated)")
+                print(f"   ✅ Resource efficiency (periodic monitoring)")
+                print(f"   ✅ Easier troubleshooting")
+            else:
+                print(f"✗ Failed to create monitoring task: {monitoring_task}")
+                print(f"\n❌ Hybrid setup failed!")
+                print(f"Try running: python setup_task_scheduler.py --delete")
+                print(f"Then retry with: python setup_task_scheduler.py --create-hybrid --interval {args.interval}")
                 return 1
             
         elif args.delete:
@@ -347,10 +376,13 @@ def main():
         else:
             parser.print_help()
             print("\nExample usage:")
-            print("  python setup_task_scheduler.py --create --interval 5")
-            print("  python setup_task_scheduler.py --start")
-            print("  python setup_task_scheduler.py --query")
-            print("  python setup_task_scheduler.py --delete")
+            print("  🏆 HYBRID (recommended): python setup_task_scheduler.py --create-hybrid --interval 5")
+            print("  📦 FULL SETUP:          python setup_task_scheduler.py --create --interval 5")
+            print("  🔧 MANAGEMENT:          python setup_task_scheduler.py --start")
+            print("                          python setup_task_scheduler.py --query")
+            print("                          python setup_task_scheduler.py --delete")
+            print("\nHybrid setup requires Windows Service to be installed separately:")
+            print("  install_windows_service.bat")
         
         return 0
         

@@ -2,32 +2,51 @@
 
 ## Overview
 
-Instead of using Windows Task Scheduler, Blacklist-Extractor-UMO-SIP-Gatekeeper can now run as a proper Windows Service. This provides better reliability, automatic startup, and easier management.
+Blacklist-Extractor-UMO-SIP-Gatekeeper offers multiple deployment options to suit different reliability and performance needs.
 
-## Quick Installation
+## 🏆 Recommended: Hybrid Setup
 
-### Method 1: Automated Installation (Recommended)
+**Best reliability and performance - separates HTTP server from monitoring**
+
+### Quick Hybrid Installation
+
+1. **Right-click** on `install_hybrid_setup.bat`
+2. **Select "Run as administrator"**
+3. **Follow the prompts**
+
+The script will:
+- Install Windows Service for HTTP/HTTPS server
+- Create Task Scheduler for log monitoring
+- Configure both components automatically
+
+### Manual Hybrid Installation
+
+```cmd
+# Run Command Prompt as Administrator
+
+# Step 1: Install Windows Service (HTTP server)
+pip install pywin32
+python windows_service.py install
+net start BlacklistExtractorUMO
+
+# Step 2: Create monitoring task
+python setup_task_scheduler.py --create-hybrid --interval 5
+```
+
+## Alternative: All-in-One Service
+
+### Method 1: Automated Installation
 
 1. **Right-click** on `install_windows_service.bat`
 2. **Select "Run as administrator"**
 3. **Follow the prompts**
 
-The script will:
-- Install required dependencies (`pywin32`)
-- Install the Windows service
-- Optionally start the service immediately
-
 ### Method 2: Manual Installation
 
 ```cmd
 # Run Command Prompt as Administrator
-# Install dependencies
 pip install pywin32
-
-# Install the service
 python windows_service.py install
-
-# Start the service
 net start BlacklistExtractorUMO
 ```
 
@@ -139,17 +158,24 @@ pip install pywin32
 - Check if port 8443 is already in use
 - Modify `config.json` to use a different port if needed
 
-## Advantages Over Task Scheduler
+## Deployment Comparison
 
-| Feature | Windows Service | Task Scheduler |
-|---------|----------------|----------------|
-| **Reliability** | ✅ High | ⚠️ Moderate |
-| **Startup** | ✅ Automatic | ⚠️ Can fail |
-| **Management** | ✅ Services.msc | ❌ Task Scheduler UI |
-| **Logging** | ✅ Comprehensive | ⚠️ Limited |
-| **Recovery** | ✅ Automatic | ❌ Manual |
-| **User Session** | ✅ Independent | ❌ Depends on login |
-| **German Windows** | ✅ Compatible | ❌ Localization issues |
+| Feature | Hybrid Setup | All-in-One Service | Task Scheduler Only |
+|---------|-------------|-------------------|-------------------|
+| **Reliability** | ✅ Excellent | ✅ Good | ⚠️ Moderate |
+| **Resource Usage** | ✅ Efficient | ⚠️ Higher | ✅ Efficient |
+| **Troubleshooting** | ✅ Easy | ⚠️ Complex | ✅ Easy |
+| **German Windows** | ✅ Compatible | ✅ Compatible | ❌ Issues |
+| **Management** | ✅ Separate components | ⚠️ Single component | ⚠️ Multiple tasks |
+| **HTTP Server** | ✅ Always running | ✅ Always running | ⚠️ Can fail |
+| **Monitoring** | ✅ Periodic | ✅ Continuous | ✅ Periodic |
+
+### Why Hybrid is Recommended:
+- **Better Reliability**: If monitoring fails, HTTP server continues serving last blacklist
+- **Resource Efficiency**: Monitoring runs every 5 minutes, frees memory between runs
+- **Easier Debugging**: Separate logs for HTTP server and monitoring
+- **Flexible Scheduling**: Easy to adjust monitoring interval
+- **German Windows**: XML task configuration avoids localization issues
 
 ## Uninstallation
 
